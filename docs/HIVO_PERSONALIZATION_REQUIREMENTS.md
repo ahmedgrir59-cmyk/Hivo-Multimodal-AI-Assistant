@@ -1,0 +1,26 @@
+# HIVO — owner-approved product requirements (2026-12-08)
+
+This is a durable project record, not a claim of completion. Retain all original IDs and requirements from the release MASTER_REQUIREMENTS.md. Latest explicit decisions take precedence. Voice-first; camera/gesture code preserved, further physical development deferred. Local/offline after installation, free runtime, no unapproved model downloads, no raw recording, opt-in devices and Windows control, verified outcomes and independent safety gates.
+
+| ID | Requirement | Acceptance gate |
+|---|---|---|
+| PX-01 | Natural Egyptian understanding, context and conversation, not just memorized commands | Held-out Egyptian speech/intent/ambiguity/negation tests; open conversation separate from action authorization; no execution on model guesses |
+| PX-02 | Change assistant name by speech or UI; e.g. سيد / سيدة | New wake name persists across restart, old name no longer wakes, exact standalone or يا + name; negative and confusable live tests |
+| PX-03 | On waking, respond promptly with نعم or chosen greeting and show listening | Real mic/TTS playback, greeting latency, speech finish/quiet before listening; combined wake+command supported |
+| PX-04 | Personal title and style: يا أحمد / يا إبراهيم / يا سيدي, custom greeting and personalized feedback | Persist, change, reset, audible chosen title; never changes permissions |
+| PX-05 | One lightweight SQLite memory, consent-based corrections and preferences, bounded cache | Correction/consent/cancellation/restart, corruption, conflicts and stale data tests; no implicit authority |
+| PX-06 | Work on different PCs, not just i7-10850H / 32 GB RAM / Quadro T1000 4 GB; adapt automatically | Measure idle/active CPU, RAM, GPU/VRAM, latency on multiple tiers; bounded resource use and clear degraded behavior |
+| PX-07 | One coordinated pipeline, not several conflicting voice modes | One session state machine and speech/capture interlock; no extra user-facing NLU mode; resource policy internal |
+| PX-08 | Kemetone preferred Egyptian TTS; Vosk vs Whisper actual evaluation | Listening quality/rights and measured latency, same audio ASR comparison, wake recall/false wake; no automatic promotion |
+| PX-09 | Discover installed apps and control with real effect verification | Explicit approval, safe targets, changed executable rejection, real Windows effect readback, no arbitrary shell |
+| PX-10 | Preserve all prior functionality and camera/gesture algorithms | Unchanged hashes for five CV algorithm modules, unchanged regression tests and native acceptance when resumed |
+
+Implementation status in release MASTER_REQUIREMENTS.md and PROJECT_STATE.md. User's requirements persist in this project document and the release records, not solely in a chat memory. General open-domain LLM, arbitrary names/languages, arbitrary desktop UI control, and GPU-wide resource management are not declared completed.
+
+## Local Capability Engineering delta (2026-12-08)
+User reaffirmed: complete partial features before broad re-audit; preserve prior requirements, offline-first, one shared dialogue state, safety and low resource use. New code implements an optional read-only local conversation adapter with two volatile prior turns, explicit fact memory with separate consent, bounded installation-folder discovery, delayed launch/close readback, expanded Egyptian command grammar, and conservative resource admission/cancellation. No model answer may become a computer action. These are engineering candidates, not accepted model quality. Real GGUF/STT/TTS/native Windows tests, advanced semantic command understanding, independent verified media state, GPU/VRAM adaptation and broader external app readbacks remain open. Never treat unit-test success as the completion percentage.
+
+## Owner completion-status rule (2026-12-08)
+Use distinct acceptance labels: **IMPLEMENTED / PORTABLE VERIFIED / REAL TEST PENDING** for finished code paths that need actual Windows, microphone, physical camera, GPU, model or app testing; **PARTIAL CODE** only for a genuine missing implementation; **NOT IMPLEMENTED** when no implementation exists. Never disguise incomplete code as a hardware blocker; never label a model substitute a real model acceptance. Preserve all older requirements, the offline/local privacy and safety boundaries, the single control pipeline and no arbitrary model-triggered execution.
+
+Current additions: local read-only open conversational fallback; model-assisted bounded command suggestions require the user to independently issue the supported command; literal preference suggestions require a separate explicit consent and typed confirmation if exact audible readback did not finish. GPU optional NVIDIA telemetry/offload, conservative CPU default; no general multi-GPU/AMD/Intel offload claim. Read-only Start menu shortcut path candidates require existing independent hash-bound app approval. Optional VLC UIA directional state adapter needs real VLC/Windows acceptance; it never uses a blind global toggle. Existing gesture algorithms remain unchanged. See current release MASTER_REQUIREMENTS and PROJECT_STATE for implementation gaps, portable evidence and native acceptance gates.
